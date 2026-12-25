@@ -21,27 +21,20 @@ Microphones and cameras work only with HTTPS or on `localhost`. That is a rule o
 
 These steps are for a Linux server that already runs nginx. For a server without a web server, see [Use Caddy instead of nginx](#use-caddy-instead-of-nginx).
 
-You need Docker, nginx, [certbot](https://certbot.eff.org/) with its nginx plugin, about 1 GB of free memory, and a host name that points to the server. Replace `kwek.example.com` with that name everywhere.
+You need Docker, Git, nginx, [certbot](https://certbot.eff.org/) with its nginx plugin, about 1 GB of free memory, and a host name that points to the server. Replace `kwek.example.com` with that name everywhere.
 
 > [!WARNING]
 > Do not open the setup for your own computer or network to the internet. It has no trusted certificate, and teaches people to ignore the warning that protects them.
 
-### 1. Copy only what the server needs
-
-Do not copy the whole project folder: it can contain passwords, backups and invitation links. On your computer, pack only these files:
+### 1. Download Kwek on the server
 
 ```sh
-tar -czf ../kwek-server.tar.gz --exclude=node_modules --exclude=dist \
-  .dockerignore .env.example README.md docs Dockerfile compose*.yaml deploy \
-  package.json package-lock.json tsconfig.base.json packages
-scp ../kwek-server.tar.gz you@kwek.example.com:
+git clone https://github.com/adaxi/kwek.git ~/kwek && cd ~/kwek
 ```
 
-Then, on the server:
+This gets the settings and scripts. Kwek itself comes as a ready-made image, `ghcr.io/adaxi/kwek`, so the server does not have to build anything.
 
-```sh
-mkdir -p ~/kwek && tar -xzf kwek-server.tar.gz -C ~/kwek && cd ~/kwek
-```
+Do not copy the project folder from your own computer: it can contain passwords, backups and invitation links.
 
 ### 2. Create new secrets
 
@@ -77,7 +70,7 @@ Do not open 7880 and 8080. Only nginx on the server itself uses those.
 ### 4. Start Kwek and turn on HTTPS
 
 ```sh
-docker compose up -d --build
+docker compose up -d
 
 sed 's/server_name .*;/server_name kwek.example.com;/' deploy/nginx.conf \
   | sudo tee /etc/nginx/sites-available/kwek > /dev/null
@@ -85,6 +78,8 @@ sudo ln -s /etc/nginx/sites-available/kwek /etc/nginx/sites-enabled/kwek
 sudo nginx -t && sudo systemctl reload nginx
 sudo certbot --nginx --redirect --hsts -d kwek.example.com
 ```
+
+The published image is only for x86-64 processors. On an ARM server, use `docker compose up -d --build` instead, which needs more memory.
 
 Certbot gets a free certificate and sends visitors to HTTPS. `--hsts` tells browsers to use only HTTPS from then on.
 
@@ -122,7 +117,7 @@ Then go through the [checklist](#checklist-before-you-invite-people).
 Caddy is part of Kwek, and gets and renews the certificate by itself. Use it when nothing else on the server uses ports 80 and 443. Follow [the steps above](#put-it-online-safely) with two differences:
 
 - Set `COMPOSE_FILE=compose.yaml` in `.env`.
-- In step 4, run only `docker compose up -d --build`.
+- In step 4, run only `docker compose up -d`.
 
 If visitors arrive over IPv6, Docker can make them all look like one address. Wrong passwords from one person then slow down signing in for the others. Use nginx, or turn on IPv6 in the Docker network.
 
@@ -175,7 +170,7 @@ Anyone with the key gets into the call server without an account and can see the
 
 ## Checklist before you invite people
 
-- [ ] The server has only the files from [step 1](#1-copy-only-what-the-server-needs), without backups or invitation links
+- [ ] The files on the server come from [step 1](#1-download-kwek-on-the-server), not from your own computer
 - [ ] `LIVEKIT_API_SECRET` is new, and `TEST_PAGE_KEY` is empty
 - [ ] The website opens with HTTPS and without a warning
 - [ ] From another computer, ports 7880 and 8080 do not answer

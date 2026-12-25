@@ -3,6 +3,9 @@ name: ci
 on:
   push:
   pull_request:
+  # Publishes the image again every Monday, with the security fixes of the images it is built on.
+  schedule:
+    - cron: '0 4 * * 1'
 
 permissions:
   contents: read
@@ -26,7 +29,7 @@ jobs:
   # Publishes the image to GitHub's container registry, but only for main and only after the
   # tests pass.
   image:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: test
     runs-on: ubuntu-latest
     permissions:

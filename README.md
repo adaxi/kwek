@@ -41,11 +41,13 @@ Kwek runs on your own server. There is no subscription, and it does not record a
 
 ## Try it on your computer
 
-You need [Docker](https://docs.docker.com/get-started/get-docker/) with Docker Compose. Run the commands in this folder.
+You need [Docker](https://docs.docker.com/get-started/get-docker/) with Docker Compose, and Git.
 
-1. Copy the example settings and create a secret:
+1. Download Kwek, copy the example settings and create a secret:
 
    ```sh
+   git clone https://github.com/adaxi/kwek.git
+   cd kwek
    cp .env.example .env
    openssl rand -hex 32
    ```
@@ -62,11 +64,13 @@ You need [Docker](https://docs.docker.com/get-started/get-docker/) with Docker C
 3. Start Kwek, and make a link for the first administrator:
 
    ```sh
-   docker compose up -d --build
+   docker compose up -d
    docker compose exec app node packages/server/src/admin-cli.ts create-admin
    ```
 
 4. Open the link and choose a username and password.
+
+On a computer with an ARM processor, such as a newer Mac, use `docker compose up -d --build` in step 3. The published image is only for x86-64.
 
 To meet yourself, invite a second person in **Menu**, **Administration**, and open that link in a private window.
 

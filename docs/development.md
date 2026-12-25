@@ -13,7 +13,7 @@ Use Node.js 26, the same version as in the Docker images. Version 22.18 is the o
 
 The bots and the measurement read `TEST_PAGE_KEY` from the environment: `set -a; . ./.env; set +a`.
 
-To work on the client, keep the local stack running and use `npm run dev:client`. For changes to the server, run `docker compose up -d --build app`.
+To work on the client, keep the local stack running and use `npm run dev:client`. For changes to the server, run `docker compose up -d --build app`. To go back to the published image, run `docker compose pull app` and `docker compose up -d app`.
 
 ## How it is built
 

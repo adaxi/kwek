@@ -26,15 +26,17 @@ It is day and night in the office at the real time of one time zone, at first Eu
 
 ## Update
 
-First [make a backup](#back-up-and-restore). To install a new version of Kwek, replace the files, but keep `.env`. Then run:
+First [make a backup](#back-up-and-restore). Then run:
 
 ```sh
-docker compose pull --ignore-buildable
-docker compose build --pull
+git pull
+docker compose pull
 docker compose up -d
 ```
 
-Do this at least once a month, also without a new version of Kwek. The first two commands fetch security fixes for the software Kwek runs on. The version of LiveKit is fixed in `compose.yaml`, so new versions of it come with new versions of Kwek.
+The first command updates the settings and scripts and keeps your `.env`. The second gets the newest published image of Kwek. There is no published image for ARM: on such a server, use `docker compose pull --ignore-buildable` and `docker compose build --pull` instead of the second command.
+
+Do this at least once a month, also without a new version of Kwek. The image is published again every week, with security fixes for the software Kwek runs on. The version of LiveKit is fixed in `compose.yaml`, so new versions of it come with new versions of Kwek.
 
 Everyone returns by themselves within a few seconds. They start at the entrance, with microphone and camera off if they were in a private area.
 
@@ -69,7 +71,7 @@ Some updates need this, because accounts are not moved to a new kind of database
 ```sh
 docker compose down
 docker volume rm kwek_kwek-data
-docker compose up -d --build
+docker compose up -d
 ```
 
 Then [create the first administrator](#create-the-first-administrator) and invite everyone again.

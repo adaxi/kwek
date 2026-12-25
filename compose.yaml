@@ -2,6 +2,9 @@ name: kwek
 
 services:
   app:
+    # Published for every version by .github/workflows/ci.yml. `docker compose up -d --build` makes
+    # it from the files here instead.
+    image: ghcr.io/adaxi/kwek:latest
     build: .
     restart: unless-stopped
     environment:
