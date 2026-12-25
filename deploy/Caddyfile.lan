@@ -1,0 +1,32 @@
+# See compose.lan.yaml.
+{
+	auto_https disable_redirects
+	servers {
+		# HTTP/3 needs a UDP port that is not published.
+		protocols h1 h2
+	}
+	# Browsers do not name the site when they open an IP address.
+	default_sni {$LAN_ADDRESS}
+}
+
+(kwek) {
+	# LiveKit signalling. Its admin API (/twirp) is deliberately not exposed.
+	@livekit path /rtc /rtc/*
+	reverse_proxy @livekit livekit:7880
+
+	reverse_proxy app:8080
+}
+
+https://{$LAN_ADDRESS}:8443 {
+	tls internal
+	import kwek
+}
+
+# This computer itself needs no HTTPS.
+http://localhost:8080 {
+	import kwek
+}
+
+http://:8080 {
+	redir https://{$LAN_ADDRESS}:{$LAN_PORT}{uri} temporary
+}

@@ -1,0 +1,14 @@
+.git
+**/.env
+**/.env.*
+**/node_modules
+**/dist
+test-results
+playwright-report
+specs
+docs
+backup-*
+**/*.db
+**/*.db-*
+**/*.tar.gz
+admin-link*.txt

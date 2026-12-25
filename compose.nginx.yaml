@@ -1,0 +1,9 @@
+# For a server that already runs nginx, which then handles HTTPS instead of Caddy. Chosen by
+# COMPOSE_FILE in .env. See deploy/nginx.conf for the nginx side.
+services:
+  app:
+    ports: ['127.0.0.1:${APP_PORT:-8080}:8080']
+  livekit:
+    ports: ['127.0.0.1:${LIVEKIT_PORT:-7880}:7880']
+  caddy:
+    profiles: [caddy]

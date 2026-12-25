@@ -1,0 +1,224 @@
+.game {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #86c068;
+}
+
+.game canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  /* A tap walks; it does not scroll, zoom or select. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.game-labels {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.game-person,
+.game-plate {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  white-space: nowrap;
+  font-family: system-ui, sans-serif;
+  line-height: 1.2;
+}
+
+.game-person {
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+}
+
+.game-person.is-self {
+  z-index: 2;
+}
+
+.game-person.is-speaking {
+  z-index: 3;
+}
+
+.game-person.is-offline {
+  opacity: 0.5;
+}
+
+/* A speech bubble from a comic: its tail points past the name to the head. */
+.game-bubble {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 11px;
+  padding: 5px 10px;
+  border: 2.5px solid #2f292f;
+  border-radius: 50%;
+  background: #fff;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: 30px;
+  line-height: 1.15;
+  transform-origin: 50% 130%;
+  animation: game-bubble 0.22s ease-out;
+}
+
+.game-bubble::before,
+.game-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  clip-path: polygon(0 0, 100% 0, 30% 100%);
+}
+
+.game-bubble::before {
+  bottom: -13px;
+  margin-left: -7px;
+  background: #2f292f;
+}
+
+.game-bubble::after {
+  bottom: -7px;
+  width: 9px;
+  height: 11px;
+  margin-left: -4.5px;
+  background: #fff;
+}
+
+@keyframes game-bubble {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  70% {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-bubble {
+    animation: none;
+  }
+}
+
+.game-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px 3px 6px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: rgb(47 41 47 / 0.82);
+}
+
+.is-self > .game-tag {
+  background: rgb(47 41 47 / 0.95);
+}
+
+.is-speaking > .game-tag {
+  background: #2c6b34;
+  box-shadow: 0 0 0 2px #b9efaa;
+}
+
+.is-away > .game-tag {
+  padding-right: 3px;
+  background: #a53a30;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.game-away {
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: #862c24;
+  background: #fff;
+}
+
+.game-icon {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.game-icon-muted {
+  color: #ffb3a6;
+}
+
+.game-icon-microphone,
+.game-icon-camera,
+.game-icon-screen {
+  color: #b9efaa;
+}
+
+.game-plate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #4a3423;
+  background: #f5e6c8;
+  box-shadow: 0 0 0 1px #8a6242;
+}
+
+.game-plate.is-own {
+  background: #ffd98a;
+}
+
+.game-plate.is-free {
+  font-weight: 500;
+  color: #3f5a37;
+  background: #eef4e2;
+  box-shadow: 0 0 0 1px #82a468;
+}
+
+.game-plate.is-room {
+  color: #573a59;
+  background: #f1e3f1;
+  box-shadow: 0 0 0 1px #ae86b0;
+}
+
+.game-plate[hidden] {
+  display: none;
+}
+
+@media (max-width: 600px), (max-height: 600px) {
+  .game-tag {
+    gap: 3px;
+    padding: 2px 6px 2px 4px;
+    font-size: 11px;
+  }
+
+  .game-icon {
+    width: 11px;
+    height: 11px;
+  }
+
+  .game-plate {
+    padding: 0 4px;
+    font-size: 10px;
+  }
+}

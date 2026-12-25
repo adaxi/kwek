@@ -1,0 +1,18 @@
+# For everyone on the same network, without a host name or a real certificate. Chosen by
+# COMPOSE_FILE in .env. Caddy makes its own certificate, so browsers show a warning once. HTTPS is
+# still needed: without it, they do not allow microphones and cameras.
+services:
+  app:
+    environment:
+      # Links that people pass on use the first.
+      PUBLIC_ORIGIN: https://${NODE_IP}:${LAN_PORT:-8443},http://localhost:${APP_PORT:-8080}
+  caddy:
+    environment: !override
+      LAN_ADDRESS: ${NODE_IP}
+      LAN_PORT: ${LAN_PORT:-8443}
+    volumes: !override
+      - ./deploy/Caddyfile.lan:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    ports: !override
+      - '0.0.0.0:${LAN_PORT:-8443}:8443'
+      - '0.0.0.0:${APP_PORT:-8080}:8080'

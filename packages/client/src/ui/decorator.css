@@ -1,0 +1,128 @@
+.object {
+  display: block;
+  flex: none;
+  background-image: url('/art/objects.png');
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+.hud-panel.is-tray {
+  gap: var(--space-2);
+  width: min(43rem, calc(100% - 2 * var(--space-2)));
+}
+
+.decorator {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.decorator-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.decorator-groups .button[aria-pressed='true'] {
+  background: var(--leaf-light);
+  box-shadow: inset 0 0 0 2px var(--leaf-dark);
+}
+
+.decorator-count {
+  margin-left: auto;
+  font-size: 0.875rem;
+}
+
+.decorator-kinds {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(6rem, 1fr));
+  gap: var(--space-2);
+  /* Room for the line around the button that has the focus. */
+  margin: 0 -4px;
+  padding: 4px;
+  overflow-x: auto;
+}
+
+.decorator-kinds button {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  justify-items: center;
+  gap: 2px;
+  height: 7.75rem;
+  padding: var(--space-1);
+  border: var(--border-soft);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.decorator-kinds button:hover {
+  background: var(--cream-dark);
+}
+
+.decorator-kinds button[aria-pressed='true'] {
+  border-color: var(--leaf-dark);
+  background: var(--leaf-light);
+  box-shadow: inset 0 0 0 2px var(--leaf-dark);
+}
+
+.decorator-now {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 48px;
+}
+
+.decorator-now p {
+  min-width: 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.decorator-now .button {
+  flex: none;
+}
+
+@media (max-width: 699px) {
+  .decorator-kinds {
+    grid-template-columns: repeat(6, 6rem);
+  }
+
+  .decorator-groups .button {
+    padding: 0 var(--space-2);
+    font-size: 0.875rem;
+  }
+
+  .decorator-count {
+    font-size: 0.8125rem;
+  }
+
+  .hud-panel.is-tray {
+    padding: var(--space-3);
+  }
+
+  .hud-panel.is-tray header {
+    margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-1)) calc(-1 * var(--space-2)) 0;
+  }
+}
+
+@media (max-height: 500px) {
+  .decorator-kinds button {
+    grid-template-rows: auto;
+    height: auto;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .decorator-kinds .object {
+    display: none;
+  }
+}

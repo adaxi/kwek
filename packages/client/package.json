@@ -1,0 +1,15 @@
+{
+  "name": "@kwek/client",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@kwek/shared": "0.0.0",
+    "livekit-client": "2.26.3",
+    "phaser": "4.3.0"
+  }
+}

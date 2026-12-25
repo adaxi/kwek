@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kwek media test</title>
+    <link rel="stylesheet" href="/src/test-page/style.css" />
+    <script type="module" src="/src/test-page/main.ts"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Kwek media test</h1>
+      <form id="join">
+        <label>Name <input id="name" maxlength="24" required autocomplete="off" /></label>
+        <label id="key-label">Key <input id="key" type="password" required /></label>
+        <label>
+          <input id="rogue" type="checkbox" />
+          Ignore the rules and try to receive everyone (security check)
+        </label>
+        <button>Enter</button>
+        <p id="join-error" role="alert"></p>
+      </form>
+      <div id="space" hidden>
+        <div class="controls" id="controls"></div>
+        <p id="notice" role="status"></p>
+        <div id="tiles"></div>
+        <h2>Who is where</h2>
+        <p>These buttons replace the map. They work for everyone, from any device.</p>
+        <div id="people"></div>
+        <h2>What this page receives</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>From</th>
+              <th>Kind</th>
+              <th>kbit/s</th>
+              <th>Picture</th>
+              <th>Started after</th>
+            </tr>
+          </thead>
+          <tbody id="stats"></tbody>
+        </table>
+        <h2>Log</h2>
+        <ol id="log"></ol>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{$SITE_ADDRESS} {
+	# LiveKit signalling. Its admin API (/twirp) is deliberately not exposed.
+	@livekit path /rtc /rtc/*
+	reverse_proxy @livekit livekit:7880
+
+	reverse_proxy app:8080
+
+	header Strict-Transport-Security "max-age=31536000"
+}

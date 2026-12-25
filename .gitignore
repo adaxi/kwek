@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.env
+test-results/
+playwright-report/
+*.log
+__pycache__/
+
+# Secrets, accounts and backups. Never commit these.
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+*.tar.gz
+*.pem
+*.key
+backup-*/
+admin-link*.txt

@@ -1,0 +1,338 @@
+/* The design system of the whole app: Garden house (plan P-5). Light only. */
+:root {
+  color-scheme: light;
+
+  --ink: #3a3234;
+  --ink-soft: #655a55;
+  --cream: #fdf8ec;
+  --cream-dark: #f4ead2;
+  --wood-light: #ecd4ac;
+  --wood: #c48c5c;
+  --wood-dark: #8a5a34;
+  --leaf-light: #dcebc8;
+  --leaf: #86c068;
+  --leaf-dark: #466b3a;
+  --leaf-darker: #38572e;
+  --sky: #cfe8f2;
+  --sky-dark: #27607f;
+  --plum: #ba92ba;
+  --plum-dark: #75487a;
+  --red-light: #f8dcd3;
+  --red: #a53a30;
+  --red-dark: #862c24;
+  --sun-light: #fbe9b7;
+  --sun: #e9b949;
+
+  --page: var(--leaf-light);
+  --panel: var(--cream);
+  --border: 2px solid var(--ink);
+  --border-soft: 2px solid #d9c6a0;
+  --focus: #1d5f9e;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --radius: 6px;
+  --radius-small: 4px;
+  --radius-round: 999px;
+
+  /* Hard edges, like the shadows in the drawings. */
+  --shadow: 0 4px 0 rgb(58 50 52 / 22%);
+  --shadow-small: 0 2px 0 rgb(58 50 52 / 22%);
+
+  --touch: 44px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Native dialogs are in the browser's top layer, above all of these. */
+  --z-map: 0;
+  --z-panel: 10;
+  --z-controls: 20;
+  --z-popover: 30;
+  --z-notice: 40;
+  --z-screen: 50;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.5 var(--font);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--sky-dark);
+  text-underline-offset: 0.15em;
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.button,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--touch);
+  min-height: var(--touch);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--cream);
+  box-shadow: var(--shadow-small);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.icon-button {
+  flex: none;
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+}
+
+.button:hover,
+.icon-button:hover {
+  background: var(--cream-dark);
+}
+
+.button:active,
+.icon-button:active {
+  box-shadow: none;
+  transform: translateY(2px);
+}
+
+.button.primary,
+.icon-button.primary {
+  background: var(--leaf-dark);
+  color: #fff;
+}
+
+.button.primary:hover,
+.icon-button.primary:hover {
+  background: var(--leaf-darker);
+}
+
+.button.danger,
+.icon-button.danger {
+  background: var(--red);
+  color: #fff;
+}
+
+.button.danger:hover,
+.icon-button.danger:hover {
+  background: var(--red-dark);
+}
+
+.button.quiet,
+.icon-button.quiet {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.button.quiet:hover,
+.icon-button.quiet:hover {
+  background: rgb(58 50 52 / 10%);
+}
+
+.button:disabled,
+.icon-button:disabled {
+  box-shadow: none;
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* <div class="field"><label>…</label><input><p class="hint">…</p><p class="error">…</p></div> */
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.field label,
+.field legend {
+  font-weight: 600;
+}
+
+.field input:not([type='checkbox'], [type='radio'], [type='range']),
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: var(--touch);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border);
+  border-radius: var(--radius-small);
+  background: #fff;
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--red);
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.error {
+  color: var(--red);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.hint:empty,
+.error:empty {
+  display: none;
+}
+
+.card {
+  padding: var(--space-5);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.dialog {
+  width: min(32rem, calc(100vw - 2 * var(--space-3)));
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--space-3));
+  padding: var(--space-5);
+  overflow: auto;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: rgb(58 50 52 / 55%);
+}
+
+/* A message about something that happened. Add .warning, .problem or .good for its tone. */
+.notice {
+  padding: var(--space-3) var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--sky);
+  color: var(--ink);
+}
+
+.notice.warning {
+  background: var(--sun-light);
+}
+
+.notice.problem {
+  background: var(--red-light);
+}
+
+.notice.good {
+  background: var(--leaf-light);
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list > li {
+  padding: var(--space-3) 0;
+  border-top: var(--border-soft);
+}
+
+.list > li:first-child {
+  border-top: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .card,
+  .dialog {
+    padding: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

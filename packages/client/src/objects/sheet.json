@@ -1,0 +1,576 @@
+{
+  "size": [
+    512,
+    290
+  ],
+  "frames": {
+    "balloons": [
+      153,
+      216,
+      24,
+      39
+    ],
+    "cake": [
+      457,
+      216,
+      26,
+      29
+    ],
+    "candles": [
+      85,
+      261,
+      22,
+      25
+    ],
+    "candy-cane": [
+      276,
+      216,
+      18,
+      35
+    ],
+    "christmas-tree": [
+      412,
+      63,
+      32,
+      49
+    ],
+    "desk-down": [
+      295,
+      216,
+      46,
+      35
+    ],
+    "desk-left": [
+      360,
+      63,
+      25,
+      52
+    ],
+    "desk-right": [
+      386,
+      63,
+      25,
+      52
+    ],
+    "desk-up": [
+      342,
+      216,
+      46,
+      35
+    ],
+    "disco-ball": [
+      201,
+      216,
+      22,
+      37
+    ],
+    "flowers": [
+      484,
+      216,
+      20,
+      29
+    ],
+    "gaming-computer-down": [
+      445,
+      63,
+      50,
+      44
+    ],
+    "gaming-computer-down-on": [
+      0,
+      126,
+      50,
+      44
+    ],
+    "gaming-computer-left": [
+      0,
+      0,
+      35,
+      62
+    ],
+    "gaming-computer-left-on": [
+      36,
+      0,
+      35,
+      62
+    ],
+    "gaming-computer-right": [
+      72,
+      0,
+      35,
+      62
+    ],
+    "gaming-computer-right-on": [
+      108,
+      0,
+      35,
+      62
+    ],
+    "gaming-computer-up": [
+      51,
+      126,
+      50,
+      44
+    ],
+    "gaming-computer-up-on": [
+      102,
+      126,
+      50,
+      44
+    ],
+    "gifts": [
+      108,
+      261,
+      28,
+      25
+    ],
+    "gravestone": [
+      29,
+      261,
+      24,
+      27
+    ],
+    "laptop-down": [
+      153,
+      126,
+      50,
+      44
+    ],
+    "laptop-down-on": [
+      204,
+      126,
+      50,
+      44
+    ],
+    "laptop-left": [
+      144,
+      0,
+      35,
+      62
+    ],
+    "laptop-left-on": [
+      180,
+      0,
+      35,
+      62
+    ],
+    "laptop-right": [
+      216,
+      0,
+      35,
+      62
+    ],
+    "laptop-right-on": [
+      252,
+      0,
+      35,
+      62
+    ],
+    "laptop-up": [
+      255,
+      126,
+      50,
+      44
+    ],
+    "laptop-up-on": [
+      306,
+      126,
+      50,
+      44
+    ],
+    "old-computer-down": [
+      357,
+      126,
+      50,
+      44
+    ],
+    "old-computer-down-on": [
+      408,
+      126,
+      50,
+      44
+    ],
+    "old-computer-left": [
+      288,
+      0,
+      35,
+      62
+    ],
+    "old-computer-left-on": [
+      324,
+      0,
+      35,
+      62
+    ],
+    "old-computer-right": [
+      360,
+      0,
+      35,
+      62
+    ],
+    "old-computer-right-on": [
+      396,
+      0,
+      35,
+      62
+    ],
+    "old-computer-up": [
+      459,
+      126,
+      50,
+      44
+    ],
+    "old-computer-up-on": [
+      0,
+      171,
+      50,
+      44
+    ],
+    "one-screen-down": [
+      51,
+      171,
+      50,
+      44
+    ],
+    "one-screen-down-on": [
+      102,
+      171,
+      50,
+      44
+    ],
+    "one-screen-left": [
+      432,
+      0,
+      35,
+      62
+    ],
+    "one-screen-left-on": [
+      468,
+      0,
+      35,
+      62
+    ],
+    "one-screen-right": [
+      0,
+      63,
+      35,
+      62
+    ],
+    "one-screen-right-on": [
+      36,
+      63,
+      35,
+      62
+    ],
+    "one-screen-up": [
+      153,
+      171,
+      50,
+      44
+    ],
+    "one-screen-up-on": [
+      204,
+      171,
+      50,
+      44
+    ],
+    "party-flags": [
+      420,
+      216,
+      36,
+      31
+    ],
+    "presents": [
+      54,
+      261,
+      30,
+      27
+    ],
+    "pumpkin": [
+      137,
+      261,
+      26,
+      25
+    ],
+    "reindeer": [
+      389,
+      216,
+      30,
+      35
+    ],
+    "skeleton": [
+      224,
+      216,
+      24,
+      37
+    ],
+    "snowman": [
+      249,
+      216,
+      26,
+      37
+    ],
+    "spider": [
+      164,
+      261,
+      34,
+      25
+    ],
+    "star-light": [
+      178,
+      216,
+      22,
+      39
+    ],
+    "thing-books": [
+      303,
+      261,
+      15,
+      12
+    ],
+    "thing-cactus": [
+      213,
+      261,
+      11,
+      16
+    ],
+    "thing-headphones": [
+      275,
+      261,
+      13,
+      13
+    ],
+    "thing-lamp": [
+      199,
+      261,
+      13,
+      18
+    ],
+    "thing-mug": [
+      341,
+      261,
+      10,
+      9
+    ],
+    "thing-phone": [
+      319,
+      261,
+      8,
+      12
+    ],
+    "thing-picture-frame": [
+      289,
+      261,
+      13,
+      13
+    ],
+    "thing-rubber-duck": [
+      328,
+      261,
+      12,
+      11
+    ],
+    "thing-sweets": [
+      248,
+      261,
+      13,
+      14
+    ],
+    "thing-teddy-bear": [
+      225,
+      261,
+      14,
+      15
+    ],
+    "thing-trophy": [
+      262,
+      261,
+      12,
+      14
+    ],
+    "thing-water-bottle": [
+      240,
+      261,
+      7,
+      15
+    ],
+    "two-screens-down": [
+      255,
+      171,
+      50,
+      44
+    ],
+    "two-screens-down-on": [
+      306,
+      171,
+      50,
+      44
+    ],
+    "two-screens-left": [
+      72,
+      63,
+      35,
+      62
+    ],
+    "two-screens-left-on": [
+      108,
+      63,
+      35,
+      62
+    ],
+    "two-screens-right": [
+      144,
+      63,
+      35,
+      62
+    ],
+    "two-screens-right-on": [
+      180,
+      63,
+      35,
+      62
+    ],
+    "two-screens-up": [
+      357,
+      171,
+      50,
+      44
+    ],
+    "two-screens-up-on": [
+      408,
+      171,
+      50,
+      44
+    ],
+    "wide-screen-down": [
+      459,
+      171,
+      50,
+      44
+    ],
+    "wide-screen-down-on": [
+      0,
+      216,
+      50,
+      44
+    ],
+    "wide-screen-left": [
+      216,
+      63,
+      35,
+      62
+    ],
+    "wide-screen-left-on": [
+      252,
+      63,
+      35,
+      62
+    ],
+    "wide-screen-right": [
+      288,
+      63,
+      35,
+      62
+    ],
+    "wide-screen-right-on": [
+      324,
+      63,
+      35,
+      62
+    ],
+    "wide-screen-up": [
+      51,
+      216,
+      50,
+      44
+    ],
+    "wide-screen-up-on": [
+      102,
+      216,
+      50,
+      44
+    ],
+    "witch-pot": [
+      0,
+      261,
+      28,
+      29
+    ]
+  },
+  "margins": {
+    "up": [
+      2,
+      9
+    ],
+    "down": [
+      2,
+      9
+    ],
+    "left": [
+      5,
+      10
+    ],
+    "right": [
+      5,
+      10
+    ]
+  },
+  "places": {
+    "up": [
+      [
+        8,
+        21
+      ],
+      [
+        40,
+        21
+      ],
+      [
+        30,
+        23
+      ]
+    ],
+    "down": [
+      [
+        8,
+        20
+      ],
+      [
+        40,
+        20
+      ],
+      [
+        31,
+        22
+      ]
+    ],
+    "left": [
+      [
+        18,
+        17
+      ],
+      [
+        18,
+        40
+      ],
+      [
+        8,
+        41
+      ]
+    ],
+    "right": [
+      [
+        7,
+        17
+      ],
+      [
+        7,
+        40
+      ],
+      [
+        17,
+        41
+      ]
+    ]
+  }
+}

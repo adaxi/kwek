@@ -1,0 +1,14 @@
+# For one computer, without HTTPS. Chosen by COMPOSE_FILE in .env.
+# Open http://localhost:8080, not the address of the computer: without HTTPS, browsers allow
+# microphones and cameras only on localhost.
+services:
+  app:
+    environment:
+      # The second one is for `npm run dev:client`.
+      PUBLIC_ORIGIN: http://localhost:${APP_PORT:-8080},http://localhost:5173
+      LIVEKIT_PUBLIC_URL: ws://localhost:${LIVEKIT_PORT:-7880}
+    ports: ['127.0.0.1:${APP_PORT:-8080}:8080']
+  livekit:
+    ports: ['127.0.0.1:${LIVEKIT_PORT:-7880}:7880']
+  caddy:
+    profiles: [caddy]

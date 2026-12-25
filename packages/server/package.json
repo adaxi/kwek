@@ -1,0 +1,12 @@
+{
+  "name": "@kwek/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@kwek/shared": "0.0.0",
+    "livekit-server-sdk": "2.21.0",
+    "sirv": "3.0.2",
+    "ws": "8.23.4"
+  }
+}

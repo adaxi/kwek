@@ -1,0 +1,14 @@
+# The keys come from LIVEKIT_KEYS and the public address from NODE_IP, both set in compose.yaml.
+port: 7880
+rtc:
+  udp_port: 7882
+  tcp_port: 7881
+  use_external_ip: false
+room:
+  empty_timeout: 60
+logging:
+  level: info
+
+token_revocation:
+  # Someone who is removed cannot come back with a token they already have (FR-25).
+  enabled: true

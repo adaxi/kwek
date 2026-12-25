@@ -1,0 +1,568 @@
+/* The pages around the office, their dialogs, and the frame of the office itself. */
+
+/* Pages */
+.screen {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: max(var(--space-4), env(safe-area-inset-top))
+    max(var(--space-4), env(safe-area-inset-right)) max(var(--space-4), env(safe-area-inset-bottom))
+    max(var(--space-4), env(safe-area-inset-left));
+  /* A mown lawn. */
+  background: repeating-linear-gradient(90deg, #dcebc8 0 48px, #d7e8c2 48px 96px);
+}
+
+.screen > .card {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 27rem;
+}
+
+.screen.wide > .card {
+  max-width: 48rem;
+}
+
+.screen h1:focus {
+  outline: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.brand img {
+  width: 32px;
+  height: 32px;
+}
+
+.welcome {
+  display: block;
+  /* To the edges of the card. */
+  width: calc(100% + 2 * var(--space-5));
+  max-width: none;
+  margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) 0;
+  aspect-ratio: 16 / 9;
+  border-bottom: var(--border);
+  border-radius: var(--radius-small) var(--radius-small) 0 0;
+  background: var(--leaf);
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+/* The card has less padding here; see base.css. */
+@media (max-width: 480px) {
+  .welcome {
+    width: calc(100% + 2 * var(--space-4));
+    margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) 0;
+    aspect-ratio: 5 / 2;
+  }
+}
+
+/* A phone on its side needs the room for the form. */
+@media (max-height: 500px) {
+  .welcome {
+    display: none;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.actions.end {
+  justify-content: flex-end;
+}
+
+/* Forms */
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.form input[readonly] {
+  background: var(--cream-dark);
+}
+
+.password {
+  position: relative;
+}
+
+.password input {
+  padding-right: 4.5rem;
+}
+
+.password .button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  padding: 0 var(--space-3);
+  color: var(--sky-dark);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-weight: 600;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch);
+  color: var(--sky-dark);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::before {
+  content: '▸';
+}
+
+details[open] > summary::before {
+  content: '▾';
+}
+
+.form.join {
+  gap: var(--space-5);
+}
+
+.join-part {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+@media (min-width: 700px) {
+  .form.join {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-6);
+  }
+
+  .form.join > .error,
+  .form.join > .button {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The avatar editor */
+.avatar-editor,
+.avatar-choices {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.avatar-choices {
+  gap: 0;
+}
+
+.avatar-choices > legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-weight: 600;
+}
+
+/* Stays in view while someone scrolls through the choices. */
+.avatar-preview {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  background: var(--panel);
+}
+
+.avatar-preview > .button {
+  min-width: 0;
+  white-space: normal;
+}
+
+.avatar-turn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.avatar-editor canvas {
+  image-rendering: pixelated;
+}
+
+.avatar-turn canvas {
+  box-sizing: content-box;
+  flex: none;
+  width: 72px;
+  height: 96px;
+  border: var(--border-soft);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.avatar-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr));
+  gap: var(--space-2);
+}
+
+.avatar-options.tabs,
+.avatar-options.colours {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.avatar {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: var(--space-1);
+  border: var(--border-soft);
+  border-radius: var(--radius);
+  background: #fff;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+}
+
+.avatar canvas {
+  width: 48px;
+  height: 64px;
+}
+
+.tabs .avatar {
+  min-height: var(--touch);
+  padding: 0 var(--space-3);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.colours .avatar {
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  border: var(--border);
+}
+
+.avatar:hover {
+  background: var(--cream-dark);
+}
+
+.avatar:has(:checked) {
+  border-color: var(--leaf-dark);
+  background: var(--leaf-light);
+  box-shadow: inset 0 0 0 2px var(--leaf-dark);
+}
+
+.colours .avatar,
+.colours .avatar:hover,
+.colours .avatar:has(:checked) {
+  background: var(--colour);
+}
+
+.colours .avatar:has(:checked) {
+  border-color: var(--ink);
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    inset 0 0 0 5px var(--ink);
+}
+
+.avatar:has(:focus-visible),
+.switch:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.switch-label {
+  flex: 1;
+}
+
+.switch-track {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--cream-dark);
+}
+
+.switch-track::after {
+  content: '';
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: 20px;
+  border-radius: var(--radius-small);
+  background: var(--ink);
+  transition: transform 0.12s;
+}
+
+.switch :checked ~ .switch-track {
+  background: var(--leaf);
+}
+
+.switch :checked ~ .switch-track::after {
+  transform: translateX(20px);
+}
+
+.switch-state {
+  width: 2rem;
+  font-weight: 600;
+}
+
+/* What is on a desk */
+.desk-preview {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  margin-bottom: var(--space-3);
+  padding: var(--space-2);
+  border: var(--border-soft);
+  border-radius: var(--radius);
+  background: #ecd4ac;
+}
+
+.desk-picture {
+  position: relative;
+}
+
+.desk-picture .object {
+  position: absolute;
+}
+
+.avatar-options.objects {
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+}
+
+.objects .avatar {
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  gap: 2px;
+}
+
+.avatar:has(:disabled) {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Dialogs */
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) var(--space-3) 0;
+}
+
+.dialog > .actions,
+.dialog > .hint + .form {
+  margin-top: var(--space-4);
+}
+
+.dialog .part {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: var(--border-soft);
+}
+
+.dialog .part > .form,
+.dialog .part > .notice {
+  margin-top: var(--space-3);
+}
+
+.desks {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.desks .list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0 var(--space-5);
+}
+
+.desks .list li {
+  display: flex;
+  border-top: 0;
+  border-bottom: var(--border-soft);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.desks li strong {
+  flex: none;
+  width: 4rem;
+}
+
+.desks li span {
+  flex: 1;
+  min-width: 0;
+}
+
+.objects-list {
+  max-height: 20rem;
+  margin-top: var(--space-3);
+  overflow: auto;
+}
+
+.objects-list li:not(.hint) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.objects-list .button {
+  flex: none;
+}
+
+.administration {
+  width: min(44rem, calc(100vw - 2 * var(--space-3)));
+}
+
+.administration > .notice {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  margin-bottom: var(--space-4);
+}
+
+.administration section > .button {
+  margin: var(--space-3) 0;
+}
+
+.administration .invitation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tag {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-small);
+  background: var(--wood-light);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.tag.admin {
+  background: var(--leaf-light);
+}
+
+.tag.off {
+  background: var(--red-light);
+}
+
+.link-box {
+  margin: var(--space-3) 0;
+}
+
+.copy {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.copy input {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.copy .button {
+  flex: none;
+}
+
+/* The office: the map fills the page, the controls lie over it. */
+.office {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--leaf);
+}
+
+.office-map,
+.office-hud {
+  position: absolute;
+  inset: 0;
+}
+
+.office-map {
+  z-index: var(--z-map);
+}
+
+/* Taps go through to the map, except on what the controls themselves draw. */
+.office-hud {
+  z-index: var(--z-controls);
+  pointer-events: none;
+}
+
+.office-hud > * {
+  pointer-events: auto;
+}
+
+.office-notices {
+  position: absolute;
+  z-index: var(--z-notice);
+  top: max(var(--space-3), env(safe-area-inset-top));
+  left: 50%;
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  width: min(30rem, calc(100vw - 2 * var(--space-3)));
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.office-notices > * {
+  pointer-events: auto;
+}
+
+.office-notices .notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  box-shadow: var(--shadow);
+}

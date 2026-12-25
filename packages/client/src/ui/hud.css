@@ -1,0 +1,725 @@
+/* The controls over the map. Everything between them belongs to the map. */
+.hud {
+  --bar-space: calc(76px + env(safe-area-inset-bottom));
+  --edge: var(--space-3);
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template:
+    'status tiles' auto
+    'space tiles' minmax(0, 1fr)
+    / minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-2);
+  padding: max(var(--edge), env(safe-area-inset-top)) max(var(--edge), env(safe-area-inset-right))
+    var(--bar-space) max(var(--edge), env(safe-area-inset-left));
+}
+
+.office-hud > .hud {
+  pointer-events: none;
+}
+
+.hud .icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Bar */
+.hud-bar {
+  position: absolute;
+  z-index: 3;
+  bottom: max(var(--space-2), env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  gap: var(--space-2);
+  max-width: calc(100% - 8px);
+  padding: 6px;
+  border: var(--border);
+  border-radius: 10px;
+  background: var(--cream);
+  box-shadow: var(--shadow);
+  pointer-events: auto;
+  transform: translateX(-50%);
+}
+
+.control-pair {
+  display: flex;
+}
+
+.control,
+.control-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.control {
+  flex-direction: column;
+  gap: 2px;
+  width: 72px;
+  font-size: 1.125rem;
+}
+
+.control-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.control-pair .control {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.control-more {
+  width: 32px;
+  margin-left: -2px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.control:hover,
+.control-more:hover,
+.control-more[aria-expanded='true'] {
+  background: var(--cream-dark);
+}
+
+.control[aria-pressed='true'],
+.control.primary {
+  background: var(--leaf-dark);
+  color: #fff;
+}
+
+.control[aria-pressed='true']:hover,
+.control.primary:hover {
+  background: var(--leaf-darker);
+}
+
+.control[data-kind='microphone'][aria-pressed='false'],
+.control[data-kind='camera'][aria-pressed='false'] {
+  background: var(--red-light);
+  color: var(--red-dark);
+}
+
+.control[aria-busy='true'] {
+  background: var(--sun-light) !important;
+  color: var(--ink) !important;
+  animation: hud-wait 1s ease-in-out infinite alternate;
+}
+
+.control.is-away {
+  background: var(--red) !important;
+  color: #fff !important;
+}
+
+@keyframes hud-wait {
+  to {
+    opacity: 0.55;
+  }
+}
+
+/* Panels */
+.hud-panel {
+  position: absolute;
+  z-index: 4;
+  bottom: calc(var(--bar-space) + var(--space-1));
+  left: 50%;
+  display: grid;
+  gap: var(--space-3);
+  width: min(24rem, calc(100% - 2 * var(--space-2)));
+  max-height: calc(100% - var(--bar-space) - 2 * var(--space-2));
+  padding: var(--space-4);
+  overflow: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  transform: translateX(-50%);
+}
+
+.hud-panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) 0;
+}
+
+.hud-panel h2:focus {
+  outline: none;
+}
+
+.hud-panel h4 {
+  margin: 0;
+}
+
+.menu {
+  display: grid;
+}
+
+.menu .button {
+  justify-content: flex-start;
+}
+
+.desk-panel {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.desk-panel .list {
+  width: 100%;
+}
+
+.desk-panel li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-1) 0;
+  overflow-wrap: anywhere;
+}
+
+.desk-panel li .button {
+  flex: none;
+}
+
+.away-panel {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.away-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Who is in the office */
+.hud-people {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--cream);
+  box-shadow: var(--shadow-small);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.hud-people:hover,
+.hud-people[aria-expanded='true'] {
+  background: var(--cream-dark);
+}
+
+.people-panel li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+
+.people-face {
+  flex: none;
+  width: 48px;
+  height: 44px;
+  overflow: hidden;
+}
+
+.people-face canvas {
+  display: block;
+  width: 48px;
+  height: 64px;
+  image-rendering: pixelated;
+}
+
+.people-name {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.people-name span {
+  font-size: 0.875rem;
+}
+
+.people-panel li .button {
+  flex: none;
+}
+
+/* Keyboard shortcuts */
+.shortcuts section {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.shortcuts dl {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.shortcuts dl div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.shortcuts dt {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.shortcuts dd {
+  margin: 0;
+}
+
+.shortcuts kbd {
+  min-width: 1.75rem;
+  padding: 1px var(--space-2);
+  border: 1.5px solid var(--ink);
+  border-bottom-width: 3px;
+  border-radius: var(--radius-small);
+  background: #fff;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Where we are */
+.hud-status {
+  grid-area: status;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  max-width: 22rem;
+}
+
+.hud-card {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--cream);
+  box-shadow: var(--shadow-small);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+
+.hud-card.is-private {
+  background: #f3e6f3;
+}
+
+.hud-card.is-away {
+  gap: var(--space-2);
+  justify-items: start;
+  background: var(--red-light);
+}
+
+.hud-card.is-sharing {
+  background: var(--sun-light);
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.hud-card h2 {
+  font-size: 0.9375rem;
+}
+
+.hud-card h2 .icon {
+  margin-right: var(--space-1);
+  vertical-align: -0.25em;
+}
+
+.hud-card h2 span {
+  font-weight: 500;
+}
+
+.hud-card p .icon {
+  margin-right: var(--space-1);
+  vertical-align: -0.3em;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  max-height: 8.5rem;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  padding: 1px var(--space-2) 1px 5px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-round);
+  background: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.chip.is-speaking {
+  background: var(--leaf);
+}
+
+/* Videos */
+.hud-tiles {
+  grid-area: tiles;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 208px;
+  gap: var(--space-2);
+  max-height: 100%;
+  overflow: auto;
+  /* Taps beside and between the videos go to the map. */
+  pointer-events: none;
+  scrollbar-width: thin;
+}
+
+.hud-tiles.is-empty {
+  display: none;
+}
+
+.hud-tiles.is-many {
+  grid-template-columns: repeat(2, 176px);
+}
+
+.hud-tiles.has-share {
+  grid-template-columns: repeat(2, 176px);
+}
+
+.tile {
+  position: relative;
+  pointer-events: auto;
+  margin: 0;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--ink);
+  aspect-ratio: 16 / 9;
+}
+
+.tile video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile.is-speaking {
+  border-color: var(--leaf-dark);
+  box-shadow: inset 0 0 0 3px var(--leaf);
+}
+
+.tile.is-speaking video {
+  /* Leaves room for the green line, without changing the size of anything else. */
+  clip-path: inset(3px round 3px);
+}
+
+.tile figcaption {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100% - 8px);
+  padding: 1px 7px 1px 5px;
+  border-radius: var(--radius-small);
+  background: rgb(40 34 36 / 82%);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tile-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tile-share {
+  grid-column: 1 / -1;
+  order: 0;
+}
+
+.tile-share video {
+  object-fit: contain;
+}
+
+/* The whole picture is the button; its sign sits in the corner. */
+.tile-enlarge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: zoom-in;
+}
+
+.tile-enlarge .icon {
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+  border-radius: var(--radius-small);
+  background: rgb(40 34 36 / 82%);
+}
+
+.tile-enlarge:focus-visible {
+  outline-offset: -4px;
+}
+
+.tile-close {
+  position: absolute;
+  top: max(var(--space-2), env(safe-area-inset-top));
+  right: max(var(--space-2), env(safe-area-inset-right));
+}
+
+/* Above everything but the controls and messages. */
+.hud-tiles.has-enlarged {
+  z-index: 2;
+}
+
+.tile.is-enlarged {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  height: auto;
+  padding-bottom: var(--bar-space);
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  background: #26201f;
+}
+
+.tile.is-enlarged figcaption {
+  top: max(var(--space-3), env(safe-area-inset-top));
+  bottom: auto;
+  left: max(var(--space-3), env(safe-area-inset-left));
+  font-size: 0.9375rem;
+}
+
+/* Our own camera */
+.hud-self {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(var(--bar-space) + var(--space-1));
+  left: max(var(--edge), env(safe-area-inset-left));
+  width: 144px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--ink);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+/* Notices */
+.hud-notices {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(var(--bar-space) + var(--space-1));
+  left: 50%;
+  display: grid;
+  gap: var(--space-2);
+  width: min(28rem, calc(100% - 2 * var(--space-2)));
+  transform: translateX(-50%);
+}
+
+/* A panel is where the messages would be, so they move to the top. */
+.hud.has-panel .hud-notices {
+  z-index: 5;
+  top: max(var(--space-2), env(safe-area-inset-top));
+  bottom: auto;
+}
+
+.hud-notices .notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  box-shadow: var(--shadow);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  pointer-events: auto;
+}
+
+.hud-notices .notice p {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-1) 0;
+}
+
+/* The menu has this too. */
+@media (max-width: 699px) {
+  .control.wide-only {
+    display: none;
+  }
+}
+
+/* Phones, upright: videos in a strip at the top that scrolls sideways */
+@media (max-width: 699px) and (orientation: portrait) {
+  .hud {
+    --edge: var(--space-2);
+
+    grid-template:
+      'tiles' auto
+      'status' auto
+      / minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .hud-tiles,
+  .hud-tiles.is-many,
+  .hud-tiles.has-share {
+    display: flex;
+    /* To the edges, so it is clear that it goes on. */
+    margin: 0 calc(-1 * var(--edge));
+    padding: 0 var(--edge);
+    overflow: auto hidden;
+    scrollbar-width: none;
+  }
+
+  .hud-tiles.is-empty {
+    display: none;
+  }
+
+  .tile:not(.is-enlarged) {
+    flex: none;
+    height: 84px;
+  }
+
+  .tile.tile-share:not(.is-enlarged) {
+    height: 112px;
+  }
+
+  .hud-self {
+    width: 96px;
+  }
+
+  .chips {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Phones on their side: a narrow column */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hud {
+    --edge: var(--space-2);
+    --bar-space: calc(62px + env(safe-area-inset-bottom));
+  }
+
+  .hud-tiles,
+  .hud-tiles.is-many,
+  .hud-tiles.has-share {
+    grid-template-columns: 136px;
+  }
+
+  .hud-self {
+    width: 96px;
+  }
+
+  .hud-status {
+    max-width: 17rem;
+  }
+
+  .hud-card {
+    padding: var(--space-1) var(--space-2);
+    font-size: 0.8125rem;
+  }
+
+  .chips {
+    flex-wrap: nowrap;
+  }
+
+  .hud-bar {
+    bottom: max(4px, env(safe-area-inset-bottom));
+    padding: 4px;
+  }
+
+  .control,
+  .control-more {
+    height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hud-bar {
+    gap: 5px;
+    padding: 5px;
+  }
+
+  .control-pair {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .control {
+    flex: 0 1 56px;
+    width: 56px;
+    min-width: 44px;
+  }
+
+  .control-more {
+    flex: none;
+  }
+
+  .control-label {
+    font-size: 0.625rem;
+  }
+  /* Leaves more room for the names. */
+  .people-panel li {
+    gap: var(--space-2);
+  }
+
+  .people-panel li .button {
+    padding: 0 10px;
+    font-size: 0.875rem;
+  }
+}

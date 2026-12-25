@@ -1,0 +1,50 @@
+name: kwek
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      PUBLIC_ORIGIN: https://${SITE_ADDRESS:?Set SITE_ADDRESS in .env}
+      DATABASE_PATH: /data/kwek.db
+      LIVEKIT_URL: http://livekit:7880
+      LIVEKIT_API_KEY: kwek
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:?Set LIVEKIT_API_SECRET in .env}
+      TEST_PAGE_KEY: ${TEST_PAGE_KEY:-}
+    volumes:
+      # The accounts and claimed areas. Back it up: see README.md.
+      - kwek-data:/data
+    mem_limit: 256m
+    init: true
+
+  livekit:
+    image: livekit/livekit-server:v1.14.1
+    restart: unless-stopped
+    command: --config /etc/livekit.yaml --node-ip ${NODE_IP:?Set NODE_IP in .env}
+    environment:
+      LIVEKIT_KEYS: 'kwek: ${LIVEKIT_API_SECRET}'
+    volumes:
+      - ./deploy/livekit.yaml:/etc/livekit.yaml:ro
+    ports:
+      - '7881:7881/tcp'
+      - '7882:7882/udp'
+    mem_limit: 640m
+
+  # Leave this out if the server already has a reverse proxy: see README.md.
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    ports:
+      - '80:80'
+      - '443:443'
+    depends_on: [app, livekit]
+    mem_limit: 128m
+
+volumes:
+  kwek-data:
+  caddy-data:
